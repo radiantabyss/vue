@@ -88,7 +88,12 @@ export default async (history_mode = 'web') => {
         if ( to.meta.settings.title ) {
             if ( typeof to.meta.settings.title == 'function' ) {
                 nextTick(async () => {
-                    let instance = to.matched[to.matched.length - 1]?.instances?.default;
+                    let record = to.matched[to.matched.length - 1];
+                    if ( !record || !record.instances ) {
+                        return;
+                    }
+
+                    let instance = record.instances.default;
                     if ( !instance ) {
                         return;
                     }
