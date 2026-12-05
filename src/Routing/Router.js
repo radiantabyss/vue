@@ -58,9 +58,9 @@ export default async (history_mode = 'web') => {
             }
 
             return {
-                x: 0,
-                y: 0
-            }
+                top: 0,
+                left: 0,
+            };
         },
     });
 
