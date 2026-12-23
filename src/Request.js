@@ -160,6 +160,12 @@ const request = function(method, edge, payload = {}, display_errors = false, bas
             delete payload._button;
         }
 
+        let _replace_html = false;
+        if ( payload._replace_html !== undefined ) {
+            _replace_html = payload._replace_html;
+            delete payload._replace_html;
+        }
+
         let _event;
         if ( payload._event !== undefined ) {
             _event = payload._event;
@@ -252,7 +258,7 @@ const request = function(method, edge, payload = {}, display_errors = false, bas
         if ( typeof _button !== 'undefined' ) {
             _button_html = _button.innerHTML;
 
-            if ( payload._replace_html ) {
+            if ( _replace_html ) {
                 _button.innerHTML = `<svg class="svg-request-spinner"><use xlink:href="/sprites.svg?v=${sprite_version}#request-spinner"></use></svg>`;
             }
             else {

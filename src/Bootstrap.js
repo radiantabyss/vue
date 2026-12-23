@@ -3,6 +3,7 @@ import Mixins from './Mixins.js';
 import Components from './Components.js';
 import Directives from './Directives.js';
 import Modals from './Modals.js';
+import Title from './Routing/Title.js';
 
 import Alert from './Alert.js';
 import Cookie from './Support/Cookie.js';
@@ -31,6 +32,7 @@ export default async (app) => {
     await Directives(app);
     await Mixins(app);
     await Modals(app);
+    await Title(app);
 
     window.Alert = Alert;
     window.Cookie = Cookie;

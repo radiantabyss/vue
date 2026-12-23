@@ -1,4 +1,3 @@
-import { nextTick, watch } from 'vue';
 import { createRouter, createWebHistory, createWebHashHistory, createMemoryHistory } from 'vue-router';
 import Str from '@radiantabyss/support/src/Str.js';
 import Actions from './Actions.js';
@@ -86,28 +85,8 @@ export default async (history_mode = 'web') => {
         //change document title
         let title = to.name.replace(/\//g, ' / ').replace(/Action$/, '');
         if ( to.meta.settings.title ) {
-            if ( typeof to.meta.settings.title == 'function' ) {
-                nextTick(async () => {
-                    let record = to.matched[to.matched.length - 1];
-                    if ( !record || !record.instances ) {
-                        return;
-                    }
-
-                    let instance = record.instances.default;
-                    if ( !instance ) {
-                        return;
-                    }
-
-                    watch(
-                        () => ({ ...instance.$data }),
-                        async () => {
-                            document.title = await to.meta.settings.title.call(instance);
-                        },
-                        { deep: true }
-                    );
-                });
-            }
-            else {
+            //a function title is set by the action itself once it mounts (see Title.js)
+            if ( typeof to.meta.settings.title != 'function' ) {
                 document.title = to.meta.settings.title;
             }
         }
